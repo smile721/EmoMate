@@ -1,0 +1,102 @@
+{
+  "samples": 87,
+  "emotion_acc": 0.206897,
+  "confusion": {
+    "anger": {
+      "neutral": 2
+    },
+    "anxiety": {
+      "mixed": 6,
+      "neutral": 5,
+      "shame": 1,
+      "relaxed": 1
+    },
+    "care": {
+      "anxiety": 1,
+      "neutral": 1,
+      "loneliness": 1
+    },
+    "disgust": {
+      "neutral": 2
+    },
+    "fear": {
+      "anxiety": 4,
+      "mixed": 2
+    },
+    "gratitude": {
+      "mixed": 1
+    },
+    "helplessness": {
+      "neutral": 4,
+      "mixed": 3,
+      "loneliness": 2,
+      "anxiety": 1
+    },
+    "joy": {
+      "neutral": 2,
+      "relaxed": 1
+    },
+    "loneliness": {
+      "mixed": 1,
+      "neutral": 1
+    },
+    "mixed": {
+      "neutral": 1,
+      "helplessness": 1,
+      "anxiety": 1
+    },
+    "pride": {
+      "sadness": 1,
+      "anxiety": 1,
+      "surprise": 1,
+      "neutral": 1
+    },
+    "relaxed": {
+      "anxiety": 4,
+      "neutral": 1,
+      "mixed": 2,
+      "fear": 2
+    },
+    "sadness": {
+      "neutral": 1,
+      "mixed": 1,
+      "gratitude": 1,
+      "loneliness": 1,
+      "fear": 1,
+      "anxiety": 1
+    },
+    "shame": {
+      "neutral": 3,
+      "mixed": 1
+    },
+    "surprise": {
+      "mixed": 1
+    }
+  },
+  "reply_quality": {
+    "bleu4_mean": 0.013986,
+    "rouge_l_f1_mean": 0.114248,
+    "bertscore_f1_mean": 0.028996,
+    "bertscore_is_proxy": true
+  },
+  "user_profile": {
+    "accuracy_by_dim": {
+      "personality_traits": 0.597701,
+      "interests": 0.517241,
+      "style": 0.367816
+    },
+    "accuracy_nonempty_target_by_dim": {
+      "personality_traits": 0.0,
+      "interests": 0.0,
+      "style": 0.0
+    },
+    "nonempty_target_count_by_dim": {
+      "personality_traits": 35,
+      "interests": 42,
+      "style": 55
+    },
+    "accuracy_avg": 0.494253
+  },
+  "memory_refs_acc": 0.045977,
+  "latency": {}
+}
