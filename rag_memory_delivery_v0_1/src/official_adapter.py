@@ -35,6 +35,13 @@ def _latest_user(row: dict[str, Any]) -> tuple[int, str]:
         items = row["history"]
     else:
         items = row.get("turns", [])
+    # 官方测试集提供 target_user_turn_id；优先按官方指定的目标轮次取消息。
+    target_turn = row.get("target_user_turn_id")
+    if target_turn is not None:
+        for item in items:
+            if item.get("role") == "user" and int(item.get("turn_id", -1)) == int(target_turn):
+                return int(target_turn), str(item.get("content", "")).strip()
+    # 兼容没有 target_user_turn_id 的本地样例和其他输入，回退到最后一条用户消息。
     users = [item for item in items if item.get("role") == "user"]
     if not users:
         return 0, ""

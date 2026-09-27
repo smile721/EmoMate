@@ -103,7 +103,18 @@ store.close()
 
 ## 5. 官方比赛接口
 
-### 5.1 官方输出
+### 5.1 官方测试输入
+
+`test_inference_data.jsonl` 每行包含：
+
+- `id`：测试样例 ID，例如 `test1_000001_t5`；
+- `conversation_id`：会话 ID；
+- `target_user_turn_id`：需要生成回复的目标用户轮次；
+- `history`：对话数组，每项包含 `turn_id`、`role`、`content`。
+
+适配器会优先使用 `target_user_turn_id` 找到当前用户消息，而不是盲目取最后一条消息。
+
+### 5.2 官方输出
 
 ```json
 {
@@ -147,14 +158,79 @@ docker run --rm -v "$PWD/docker_input:/input:ro" -v "$PWD/docker_output:/output"
 
 失败时建议降级：检索失败不阻断当前回复；写入失败记录日志并重试；没有命中时传入空 context；用户删除后不得再次召回。
 
-## 7. 当前限制与后续变化
+## 7. 算法 Prompt 优化岗接入方式
+
+### 7.1 RAG 提供给 Prompt 的输入
+
+Prompt 优化岗不需要直接读取 SQLite，也不需要了解记忆 ID 的生成算法。RAG 模块只提供以下结构：
+
+```json
+{
+  "query": "用户当前消息",
+  "context": "[memory:abc123] 用户喜欢清淡的绿茶",
+  "memory_refs": ["mem_123456"],
+  "retrieval_meta": {
+    "hit_count": 1,
+    "top_k": 5
+  }
+}
+```
+
+其中：
+
+- `query`：用户当前问题；
+- `context`：已经召回、可以放进 Prompt 的历史信息；
+- `memory_refs`：对应的来源引用，用于官方输出和调试；
+- `retrieval_meta`：只用于日志和评测，不直接展示给用户。
+
+### 7.2 推荐的 Prompt 注入位置
+
+```text
+System Prompt：你是 EmoMate，遵守团队确定的人设、语气和安全规范。
+
+Memory Context（来自 RAG，仅作参考）：
+{context}
+
+Current User Message：
+{query}
+
+回复要求：
+1. 优先回应当前消息；
+2. 只有在 context 与当前问题相关时才使用；
+3. 不把 context 中的不确定内容说成绝对事实；
+4. 不向用户暴露 memory ID、检索分数或内部实现；
+5. 遵守安全规范，不因历史记忆绕过拒答规则。
+```
+
+### 7.3 Prompt 岗需要返回给 RAG/评测的结果
+
+如果由 Prompt 模块负责最终回复，建议返回：
+
+```json
+{
+  "response_text": "根据当前对话生成的回复",
+  "emotion_label": "neutral",
+  "used_memory_refs": ["mem_123456"],
+  "safety_flag": false
+}
+```
+
+`used_memory_refs` 用于检查回复实际使用了哪些记忆；如果没有使用记忆，应返回空数组，不要强行引用。`safety_flag` 用于标记触发安全规则的回复，具体枚举由算法 Prompt 优化岗和内容&数据评测岗共同确定。
+
+### 7.4 双方协作输入和验收
+
+算法 Prompt 优化岗向 RAG 岗提供：人设 Prompt、语气规则、安全规范、典型回复和失败案例。RAG 岗提供：稳定的 `context` 格式、召回示例、`memory_refs` 和命中/未命中日志。
+
+每次 Prompt 优化至少用三类样例验收：相关记忆命中、无关记忆不注入、敏感或冲突记忆不越过安全规则。优化结果应记录回复质量、误用记忆和安全问题，便于回归比较。
+
+## 8. 当前限制与后续变化
 
 1. `search` 当前为关键词基线，后续可在不改变调用参数的情况下替换为 Embedding 检索。
 2. `memory_refs` 当前由稳定哈希生成，仅保证格式，需要确认真实官方引用映射。
 3. 记忆抽取规则覆盖有限，后续增加模型抽取器时仍保持 `kind/text/source_index` 结构。
 4. SQLite 已预留用户、来源、时间和删除状态；并发、权限和生命周期规则需要共同确认。
 
-## 8. 岗位协作边界
+## 9. 岗位协作边界
 
 | 岗位 | 与 RAG 模块的接口内容 |
 |---|---|
@@ -164,7 +240,7 @@ docker run --rm -v "$PWD/docker_input:/input:ro" -v "$PWD/docker_output:/output"
 | 自动化工程脚本岗 | 对接批量推理入口、JSONL 格式适配和自动化运行脚本。 |
 | 项目统筹&材料部署岗 | 确认提交目录、版本节点、材料汇总和最终部署要求。 |
 
-## 9. 本周验收标准
+## 10. 本周验收标准
 
 - `python3 submission_check.py` 输出 `PASS`；
 - 官方 3 条推理样例生成合法 `submission.jsonl`；
