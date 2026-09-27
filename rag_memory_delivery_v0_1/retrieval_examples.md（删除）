@@ -1,0 +1,32 @@
+# Retrieval examples
+
+```python
+from pathlib import Path
+from src.memory_module import MemoryStore, load_jsonl, extract_memories
+
+messages = load_jsonl(Path("data/history_demo.jsonl"))
+store = MemoryStore()
+store.add_many(extract_memories(messages))
+
+for item in store.search("绿茶 饮料", top_k=3):
+    print(item["score"], item["memory"]["text"])
+```
+
+`build_context("下周的学习安排")` 会返回带 `[memory:<id>]` 标记的上下文，便于在生成回复时追溯来源。检索分数目前只由实际词元重叠计算，不包含针对某个领域的硬编码补丁。
+
+## 官方推理格式
+
+```python
+from src.official_adapter import predict_record
+
+row = {
+    "id": "test_000001_t5",
+    "conversation_id": "test1_conv_000001",
+    "target_user_turn_id": 5,
+    "history": messages,
+}
+prediction = predict_record(row)
+```
+
+返回值会遵守官方字段约束。当前基线使用规则识别情绪和画像、稳定哈希生成 `memory_refs`；
+它用于验证提交格式和数据流，不代表最终模型效果。

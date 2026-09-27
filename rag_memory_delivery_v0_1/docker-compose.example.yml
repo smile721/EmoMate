@@ -1,0 +1,9 @@
+services:
+  emomate-rag:
+    build:
+      context: .
+      args:
+        BASE_IMAGE: python:3.11-slim
+    volumes:
+      - ./docker_input:/input:ro
+      - ./docker_output:/output
