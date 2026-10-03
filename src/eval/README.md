@@ -10,6 +10,7 @@ submission，并计算与评审细则 70 分自动评测对齐的指标。
 | `prepare_eval.py` | 固定评测集（训练集字段结构）→ 推理测试格式 `eval_test.jsonl` + 标准答案 `eval_groundtruth.jsonl` |
 | `baseline_rule.py` | 规则基线（关键词情感分类 + 模板回复），产出 `submission.jsonl`，用于验证管线并给出地板分 |
 | `eval_metrics.py` | 计算情感 Acc / BLEU-4 / ROUGE-L / BERTScore / 画像准确率 / memory_refs / 延迟 |
+| `version_comparison.py` | 多版本（原始 / Prompt / +记忆）一键对比，输出 `version_comparison.json` + `.md` |
 
 ## 快速开始
 
@@ -29,6 +30,13 @@ python3 src/eval/eval_metrics.py \
   results/v0.1/submission_baseline_rule.jsonl \
   results/v0.1/eval_groundtruth.jsonl \
   results/v0.1/metrics_baseline_rule.json
+
+# 4) 三版对比（原始 / Prompt / +记忆）
+python3 src/eval/version_comparison.py \
+  results/v0.1/eval_groundtruth.jsonl results/compare/ \
+  --version v1_original results/v1/submission.jsonl \
+  --version v2_prompt   results/v2/submission.jsonl \
+  --version v3_memory   results/v3/submission.jsonl
 ```
 
 正式模型接入时，把第 2 步换成组委会 `participant/run_inference.py`（或统一入口
