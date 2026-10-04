@@ -1,5 +1,0 @@
-{
-  "query": "绿茶 饮料",
-  "expected_memory_kinds": ["negative_preference", "preference"],
-  "context_contains": ["绿茶", "太甜"]
-}

@@ -1,0 +1,1 @@
+{"id":"test1_000001_t3","conversation_id":"test1_conv_000001","target_user_turn_id":3,"history":[{"turn_id":1,"role":"user","content":"我喜欢清淡的绿茶。"},{"turn_id":2,"role":"assistant","content":"好的，我记住了。"},{"turn_id":3,"role":"user","content":"回复简短点，我喜欢的绿茶今天还适合喝吗？"}]}

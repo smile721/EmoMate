@@ -7,11 +7,10 @@ memory_refs。本文件提供一个不依赖大模型的可运行基线，目的
 
 from __future__ import annotations
 
-import hashlib
 import re
 from typing import Any
 
-from .memory_module import extract_memories
+from .memory import build_memory_context, infer_user_profile
 
 EMOTIONS = {
     "joy", "gratitude", "relaxed", "care", "pride", "neutral", "surprise",
@@ -21,13 +20,6 @@ EMOTIONS = {
 TRAITS = {"extroverted", "introverted", "open", "conservative", "high_conscientiousness", "casual", "agreeable", "assertive", "emotionally_stable", "sensitive"}
 INTERESTS = {"study_exam", "programming_technology", "reading_writing", "film_animation", "music", "games", "sports_fitness", "travel_outdoor", "pets", "social", "career_development", "art_design"}
 STYLES = {"brief", "detailed", "colloquial", "formal", "direct", "indirect", "humorous", "rational", "high_emotional_expression", "low_emotional_expression", "emoji_user"}
-
-
-def _official_ref(conversation_id: str, turn_id: int, text: str) -> str:
-    """生成符合官方正则的稳定引用 ID。"""
-    raw = f"{conversation_id}:{turn_id}:{text}".encode("utf-8")
-    number = int(hashlib.sha1(raw).hexdigest()[:10], 16) % 1_000_000
-    return f"mem_{number:06d}"
 
 
 def _latest_user(row: dict[str, Any]) -> tuple[int, str]:
@@ -66,23 +58,8 @@ def detect_emotion(text: str) -> str:
 
 
 def infer_profile(history: list[dict[str, Any]]) -> dict[str, list[str]]:
-    text = " ".join(str(item.get("content", "")) for item in history if item.get("role") == "user")
-    traits: set[str] = set()
-    interests: set[str] = set()
-    styles: set[str] = set()
-    if re.search(r"一个人|安静|不太想说|内向", text): traits.add("introverted")
-    if re.search(r"敏感|容易想多|在意|担心", text): traits.add("sensitive")
-    if re.search(r"聚会|朋友|聊天|社交", text): traits.add("agreeable")
-    if re.search(r"学习|考试|面试|复习", text): interests.add("study_exam")
-    if re.search(r"代码|编程|技术|程序", text): interests.add("programming_technology")
-    if re.search(r"书|阅读|写作", text): interests.add("reading_writing")
-    if re.search(r"音乐|乐器|钢琴|吉他|尤克里里", text): interests.add("music")
-    if re.search(r"游戏", text): interests.add("games")
-    if re.search(r"请简短|简短点|别太长", text): styles.add("brief")
-    if re.search(r"详细|具体|展开", text): styles.add("detailed")
-    if re.search(r"哈哈|嘿嘿|随便聊", text): styles.add("colloquial")
-    if re.search(r"理性|分析|原因", text): styles.add("rational")
-    return {"personality_traits": sorted(traits & TRAITS), "interests": sorted(interests & INTERESTS), "style": sorted(styles & STYLES)}
+    """兼容旧调用；新实现只输出能追溯到用户原文的画像标签。"""
+    return infer_user_profile(history)["user_profile"]
 
 
 def predict_record(row: dict[str, Any]) -> dict[str, Any]:
@@ -99,9 +76,20 @@ def predict_record(row: dict[str, Any]) -> dict[str, Any]:
         "gratitude": "不客气，能对你有一点帮助就好。",
         "neutral": "我在听，你可以按照自己的节奏继续说。",
     }.get(emotion, "我在听，你可以按照自己的节奏继续说。")
-    memories = extract_memories(history)
-    refs = [_official_ref(conversation_id, int(m.get("source_index", turn_id)), m["text"]) for m in memories[-5:]]
-    return {"id": row["id"], "response_text": response_prefix, "emotion_label": emotion, "user_profile": infer_profile(history), "memory_refs": sorted(set(refs))}
+    memory_result = build_memory_context(
+        history,
+        latest,
+        conversation_id=conversation_id,
+        target_user_turn_id=turn_id,
+        top_k=5,
+    )
+    return {
+        "id": row["id"],
+        "response_text": response_prefix,
+        "emotion_label": emotion,
+        "user_profile": memory_result["user_profile"],
+        "memory_refs": memory_result["memory_refs"],
+    }
 
 
 def validate_submission_record(item: dict[str, Any]) -> list[str]:
