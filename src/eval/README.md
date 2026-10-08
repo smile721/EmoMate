@@ -11,6 +11,8 @@ submission，并计算与评审细则 70 分自动评测对齐的指标。
 | `baseline_rule.py` | 规则基线（关键词情感分类 + 模板回复），产出 `submission.jsonl`，用于验证管线并给出地板分 |
 | `eval_metrics.py` | 计算情感 Acc / BLEU-4 / ROUGE-L / BERTScore / 画像准确率 / memory_refs / 延迟 |
 | `version_comparison.py` | 多版本（原始 / Prompt / +记忆）一键对比，输出 `version_comparison.json` + `.md` |
+| `compare_runs.py` | 多版本按 ID 同集对照，输出逐类 P/R/F1、混淆矩阵、合法标签率、错例迁移（`compare.json` + `emotion_errors.csv`） |
+| `make_splits.py` | 按 conversation_id 生成固定 dev/review 会话划分，写 `data/splits/*.txt` |
 
 ## 快速开始
 
@@ -37,6 +39,16 @@ python3 src/eval/version_comparison.py \
   --version v1_original results/v1/submission.jsonl \
   --version v2_prompt   results/v2/submission.jsonl \
   --version v3_memory   results/v3/submission.jsonl
+
+# 5) 第三周：多版本同集对照（逐类指标 + 错例迁移）
+python3 src/eval/compare_runs.py results/v0.1/eval_groundtruth.jsonl results/week3/ \
+  --run original:results/jsonfix2/original/submission.jsonl \
+  --run prompt:results/jsonfix2/prompt/submission.jsonl \
+  --run memory:results/jsonfix2/memory/submission.jsonl \
+  --baseline original
+
+# 6) 生成固定 dev/review 会话划分
+python3 src/eval/make_splits.py 训练-验证-数据集/train/train_public.jsonl .
 ```
 
 正式模型接入时，把第 2 步换成组委会 `participant/run_inference.py`（或统一入口

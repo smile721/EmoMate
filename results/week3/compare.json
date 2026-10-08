@@ -1,0 +1,622 @@
+{
+  "original": {
+    "samples": 87,
+    "emotion_acc": 0.344828,
+    "valid_label_rate": 0.965517,
+    "emotion": {
+      "per_class": {
+        "anger": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": null,
+          "support": 4
+        },
+        "anxiety": {
+          "precision": 0.36666666666666664,
+          "recall": 0.6470588235294118,
+          "f1": 0.46808510638297873,
+          "support": 17
+        },
+        "care": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "support": 3
+        },
+        "disgust": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        },
+        "fear": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "support": 7
+        },
+        "gratitude": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "support": 3
+        },
+        "helplessness": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "support": 10
+        },
+        "joy": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "support": 3
+        },
+        "loneliness": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "support": 3
+        },
+        "mixed": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "support": 4
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": null,
+          "support": 2
+        },
+        "pride": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "support": 4
+        },
+        "relaxed": {
+          "precision": 0.2571428571428571,
+          "recall": 1.0,
+          "f1": 0.40909090909090906,
+          "support": 9
+        },
+        "sadness": {
+          "precision": 0.36363636363636365,
+          "recall": 0.4444444444444444,
+          "f1": 0.39999999999999997,
+          "support": 9
+        },
+        "shame": {
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.33333333333333337,
+          "support": 5
+        },
+        "surprise": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "support": 2
+        }
+      },
+      "macro_f1": 0.5586441926867459,
+      "confusion": {
+        "anger": {
+          "anxiety": 3,
+          "sadness": 1
+        },
+        "anxiety": {
+          "anxiety": 11,
+          "relaxed": 5,
+          "neutral": 1
+        },
+        "care": {
+          "relaxed": 2,
+          "sadness": 1
+        },
+        "disgust": {
+          "disgust": 2
+        },
+        "fear": {
+          "anxiety": 7
+        },
+        "gratitude": {
+          "relaxed": 3
+        },
+        "helplessness": {
+          "anger": 1,
+          "<invalid>": 2,
+          "anxiety": 4,
+          "relaxed": 1,
+          "sadness": 2
+        },
+        "joy": {
+          "relaxed": 1,
+          "joy": 2
+        },
+        "loneliness": {
+          "relaxed": 1,
+          "loneliness": 1,
+          "sadness": 1
+        },
+        "mixed": {
+          "anxiety": 3,
+          "relaxed": 1
+        },
+        "neutral": {
+          "relaxed": 2
+        },
+        "pride": {
+          "relaxed": 4
+        },
+        "relaxed": {
+          "relaxed": 9
+        },
+        "sadness": {
+          "sadness": 4,
+          "<invalid>": 1,
+          "relaxed": 3,
+          "anxiety": 1
+        },
+        "shame": {
+          "sadness": 2,
+          "shame": 1,
+          "anxiety": 1,
+          "relaxed": 1
+        },
+        "surprise": {
+          "relaxed": 2
+        }
+      }
+    },
+    "reply_quality": {
+      "bleu4_mean": 0.034812,
+      "rouge_l_f1_mean": 0.164771,
+      "bertscore_f1_mean": 0.074742,
+      "bertscore_is_proxy": true
+    },
+    "user_profile": {
+      "accuracy_by_dim": {
+        "personality_traits": 0.068966,
+        "interests": 0.195402,
+        "style": 0.08046
+      },
+      "accuracy_nonempty_target_by_dim": {
+        "personality_traits": 0.114286,
+        "interests": 0.190476,
+        "style": 0.109091
+      },
+      "accuracy_avg": 0.114943
+    },
+    "memory_refs_acc": 0.045977,
+    "average_latency_ms": null,
+    "parse_failure_count": null,
+    "id_alignment": {
+      "missing": [],
+      "extra": []
+    }
+  },
+  "prompt": {
+    "samples": 87,
+    "emotion_acc": 0.333333,
+    "valid_label_rate": 1.0,
+    "emotion": {
+      "per_class": {
+        "anger": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": null,
+          "support": 4
+        },
+        "anxiety": {
+          "precision": 0.3142857142857143,
+          "recall": 0.6470588235294118,
+          "f1": 0.4230769230769231,
+          "support": 17
+        },
+        "care": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": null,
+          "support": 3
+        },
+        "disgust": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 2
+        },
+        "fear": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "support": 7
+        },
+        "gratitude": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "support": 3
+        },
+        "helplessness": {
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.33333333333333337,
+          "support": 10
+        },
+        "joy": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "support": 3
+        },
+        "loneliness": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "support": 3
+        },
+        "mixed": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "support": 4
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": null,
+          "support": 2
+        },
+        "pride": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "support": 4
+        },
+        "relaxed": {
+          "precision": 0.25806451612903225,
+          "recall": 0.8888888888888888,
+          "f1": 0.39999999999999997,
+          "support": 9
+        },
+        "sadness": {
+          "precision": 0.4,
+          "recall": 0.4444444444444444,
+          "f1": 0.4210526315789474,
+          "support": 9
+        },
+        "shame": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "support": 5
+        },
+        "surprise": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "support": 2
+        }
+      },
+      "macro_f1": 0.4555161943319838,
+      "confusion": {
+        "anger": {
+          "anxiety": 3,
+          "sadness": 1
+        },
+        "anxiety": {
+          "anxiety": 11,
+          "relaxed": 2,
+          "neutral": 3,
+          "sadness": 1
+        },
+        "care": {
+          "relaxed": 2,
+          "sadness": 1
+        },
+        "disgust": {
+          "disgust": 1,
+          "anger": 1
+        },
+        "fear": {
+          "anxiety": 6,
+          "sadness": 1
+        },
+        "gratitude": {
+          "relaxed": 3
+        },
+        "helplessness": {
+          "helplessness": 2,
+          "relaxed": 1,
+          "anxiety": 6,
+          "sadness": 1
+        },
+        "joy": {
+          "relaxed": 2,
+          "joy": 1
+        },
+        "loneliness": {
+          "relaxed": 1,
+          "loneliness": 1,
+          "sadness": 1
+        },
+        "mixed": {
+          "mixed": 1,
+          "anxiety": 1,
+          "care": 1,
+          "relaxed": 1
+        },
+        "neutral": {
+          "anxiety": 1,
+          "relaxed": 1
+        },
+        "pride": {
+          "relaxed": 4
+        },
+        "relaxed": {
+          "relaxed": 8,
+          "anxiety": 1
+        },
+        "sadness": {
+          "sadness": 4,
+          "anxiety": 2,
+          "relaxed": 3
+        },
+        "shame": {
+          "anxiety": 4,
+          "relaxed": 1
+        },
+        "surprise": {
+          "relaxed": 2
+        }
+      }
+    },
+    "reply_quality": {
+      "bleu4_mean": 0.032107,
+      "rouge_l_f1_mean": 0.160557,
+      "bertscore_f1_mean": 0.07197,
+      "bertscore_is_proxy": true
+    },
+    "user_profile": {
+      "accuracy_by_dim": {
+        "personality_traits": 0.482759,
+        "interests": 0.517241,
+        "style": 0.298851
+      },
+      "accuracy_nonempty_target_by_dim": {
+        "personality_traits": 0.028571,
+        "interests": 0.0,
+        "style": 0.0
+      },
+      "accuracy_avg": 0.43295
+    },
+    "memory_refs_acc": 0.045977,
+    "average_latency_ms": null,
+    "parse_failure_count": null,
+    "id_alignment": {
+      "missing": [],
+      "extra": []
+    }
+  },
+  "memory": {
+    "samples": 87,
+    "emotion_acc": 0.344828,
+    "valid_label_rate": 1.0,
+    "emotion": {
+      "per_class": {
+        "anger": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": null,
+          "support": 4
+        },
+        "anxiety": {
+          "precision": 0.3333333333333333,
+          "recall": 0.7647058823529411,
+          "f1": 0.4642857142857143,
+          "support": 17
+        },
+        "care": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "support": 3
+        },
+        "disgust": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 2
+        },
+        "fear": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "support": 7
+        },
+        "gratitude": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "support": 3
+        },
+        "helplessness": {
+          "precision": 1.0,
+          "recall": 0.1,
+          "f1": 0.18181818181818182,
+          "support": 10
+        },
+        "joy": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "support": 3
+        },
+        "loneliness": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "support": 3
+        },
+        "mixed": {
+          "precision": 0.5,
+          "recall": 0.25,
+          "f1": 0.3333333333333333,
+          "support": 4
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": null,
+          "support": 2
+        },
+        "pride": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "support": 4
+        },
+        "relaxed": {
+          "precision": 0.1935483870967742,
+          "recall": 0.6666666666666666,
+          "f1": 0.30000000000000004,
+          "support": 9
+        },
+        "sadness": {
+          "precision": 0.75,
+          "recall": 0.6666666666666666,
+          "f1": 0.7058823529411765,
+          "support": 9
+        },
+        "shame": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "support": 5
+        },
+        "surprise": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "support": 2
+        }
+      },
+      "macro_f1": 0.47409327367310566,
+      "confusion": {
+        "anger": {
+          "anxiety": 3,
+          "loneliness": 1
+        },
+        "anxiety": {
+          "anxiety": 13,
+          "neutral": 1,
+          "mixed": 1,
+          "relaxed": 2
+        },
+        "care": {
+          "relaxed": 2,
+          "sadness": 1
+        },
+        "disgust": {
+          "disgust": 1,
+          "anger": 1
+        },
+        "fear": {
+          "anxiety": 6,
+          "sadness": 1
+        },
+        "gratitude": {
+          "relaxed": 3
+        },
+        "helplessness": {
+          "anxiety": 7,
+          "helplessness": 1,
+          "relaxed": 2
+        },
+        "joy": {
+          "relaxed": 3
+        },
+        "loneliness": {
+          "relaxed": 1,
+          "loneliness": 2
+        },
+        "mixed": {
+          "mixed": 1,
+          "anxiety": 1,
+          "relaxed": 2
+        },
+        "neutral": {
+          "anxiety": 1,
+          "relaxed": 1
+        },
+        "pride": {
+          "relaxed": 4
+        },
+        "relaxed": {
+          "relaxed": 6,
+          "anxiety": 3
+        },
+        "sadness": {
+          "sadness": 6,
+          "anxiety": 1,
+          "relaxed": 2
+        },
+        "shame": {
+          "anxiety": 4,
+          "relaxed": 1
+        },
+        "surprise": {
+          "relaxed": 2
+        }
+      }
+    },
+    "reply_quality": {
+      "bleu4_mean": 0.030772,
+      "rouge_l_f1_mean": 0.158432,
+      "bertscore_f1_mean": 0.069891,
+      "bertscore_is_proxy": true
+    },
+    "user_profile": {
+      "accuracy_by_dim": {
+        "personality_traits": 0.356322,
+        "interests": 0.448276,
+        "style": 0.218391
+      },
+      "accuracy_nonempty_target_by_dim": {
+        "personality_traits": 0.114286,
+        "interests": 0.190476,
+        "style": 0.036364
+      },
+      "accuracy_avg": 0.340996
+    },
+    "memory_refs_acc": 0.045977,
+    "average_latency_ms": null,
+    "parse_failure_count": null,
+    "id_alignment": {
+      "missing": [],
+      "extra": []
+    }
+  },
+  "_migration": {
+    "prompt": {
+      "baseline": "original",
+      "wrong_to_correct": 5,
+      "correct_to_wrong": 6,
+      "both_correct": 24,
+      "both_wrong": 52,
+      "net_change": -1
+    },
+    "memory": {
+      "baseline": "original",
+      "wrong_to_correct": 8,
+      "correct_to_wrong": 8,
+      "both_correct": 22,
+      "both_wrong": 49,
+      "net_change": 0
+    }
+  }
+}
