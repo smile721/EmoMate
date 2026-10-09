@@ -1,7 +1,9 @@
-"""RAG memory delivery package."""
+"""EmoMate 正式候选：独立情绪分类器。"""
 
-from .memory import MemoryStore, build_memory_context, extract_memories, infer_user_profile, load_jsonl
-from .official_adapter import predict_record, validate_submission_record
-from .storage import SQLiteMemoryStore
+from .emotion_classifier import (
+    CentroidEmotionClassifier,
+    EMOTION_LABELS,
+    classify_emotion,
+)
 
-__all__ = ["MemoryStore", "SQLiteMemoryStore", "build_memory_context", "extract_memories", "infer_user_profile", "load_jsonl", "predict_record", "validate_submission_record"]
+__all__ = ["CentroidEmotionClassifier", "EMOTION_LABELS", "classify_emotion"]

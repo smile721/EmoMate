@@ -1,7 +1,0 @@
-__pycache__/
-*.py[cod]
-*.db
-official_result/
-performance_report.json
-submission.jsonl
-*（忽略）

@@ -1,85 +1,58 @@
-# RAG Memory Delivery v0.2 Official Baseline
+# EmoMate 正式比赛情绪分类候选
 
-这是基于官方“数字人综合情感陪伴对话模型”数据格式改造后的 RAG 记忆模块基线。
-交付包只保留记忆抽取、召回、SQLite、官方格式适配和评测接口。
+本目录只保留需要交给测试/推理岗接入正式比赛工程的运行文件，不包含训练集、
+测试结果、评测脚本、SQLite、Demo、旧 RAG 文件或缓存。
 
-当前版本的定位是：先保证比赛格式、数据流和可复现评测正确，再逐步替换为更强的
-Embedding、向量检索和 Multi-Agent 实现。
+## 文件
 
-## 内容
+- `src/emotion_classifier.py`：16 类独立情绪分类器及开关。
+- `src/__init__.py`：公共导入入口。
+- `models/emotion_centroid_v1.npz`：使用官方 18,657 个训练点生成的参数文件。
+- `requirements.txt`：新增运行依赖；PyTorch 环境通常已经包含 NumPy。
 
-- `src/memory/`：本周继续优化后的记忆模块，包含 history 标准化、有来源召回和画像证据。
-- `src/official_adapter.py`：官方字段适配，输出 `response_text`、`emotion_label`、`user_profile`、`memory_refs`。
-- `src/storage.py`：SQLite 持久化记忆和 user_id 隔离。
-- `run_official_demo.py`：读取官方 `test_inference_data.jsonl` 并生成 `submission.jsonl` 和 `performance_report.json`。
-- `data/official_input_sample.jsonl`：与赛方字段一致的最小联调输入。
-- `docs/memory_interface_v1.md`：本周正式记忆接口文档，包含参数、返回值和示例。
-- `evaluate_official.py`：读取官方 `val_public.jsonl`，评估格式、情绪、画像和记忆引用基线。
-- `submission_check.py`：离线结构、官方字段和 SQLite 自检。
+模型文件约 5.9MB，只包含数值数组；推理时不重新训练、不联网、不连接数据库。
 
-文件名带“（忽略）”的是旧版说明、兼容层或非官方联调草稿，不纳入本周提交；`.gitignore` 已排除这些文件。
+## 正式入口接入
 
-## 运行
+将本目录的 `src/` 和 `models/` 放入最终 `participant/`，在大模型 JSON 解析完成后、
+写入 `submission.jsonl` 前执行：
 
-```bash
-cd rag_memory_delivery_v0_1
-python3 submission_check.py
-python3 run_official_demo.py data/official_input_sample.jsonl ./official_result
+```python
+from src.emotion_classifier import classify_emotion
+
+candidate = classify_emotion(
+    sample["history"],
+    sample.get("target_user_turn_id"),
+    mode=config.get("emotion_classifier", "centroid_balanced"),
+)
+if candidate is not None:
+    prediction["emotion_label"] = candidate
 ```
 
-## 使用官方样例
+分类器只覆盖 `emotion_label`，不得修改 `response_text`、`user_profile` 和
+`memory_refs`。分类耗时需要计入端到端时间。
 
-不要把官方 69 MB 训练集直接提交进仓库。将官方压缩包解压到本地后运行：
+## 开关
 
-```bash
-python3 run_official_demo.py \
-  /path/to/数字人综合情感陪伴对话模型/test_inference_data.jsonl \
-  ./official_result
-```
+- `centroid_balanced`：本周默认候选，适合类别均衡评测集。
+- `centroid`：自然分布候选。
+- `off`：不覆盖原模型标签，用于完整回滚。
 
-验证集评测：
+## 已验证指标
 
-```bash
-python3 evaluate_official.py \
-  /path/to/数字人综合情感陪伴对话模型/训练-验证-数据集/val/val_public.jsonl \
-  --limit 100
-```
+| 数据 | 模式 | Accuracy | Macro-F1 |
+|---|---|---:|---:|
+| 官方公开验证集 2,354 条 | `centroid_balanced` | 57.14% | 50.04% |
+| 未参与训练的均衡验证子集 128 条 | `centroid_balanced` | 53.91%（69/128） | 51.86% |
+| 官方公开验证集 2,354 条 | `centroid` | 58.62% | 50.55% |
 
-官方推理输出必须包含：
+团队上一候选在同一 128 条集合上为 18.75%（24/128）。上述是分类模块独立结果，
+最终成绩以全队代码合并后的周测为准。
 
-```json
-{
-  "id": "test_000001_t5",
-  "response_text": "...",
-  "emotion_label": "anxiety",
-  "user_profile": {"personality_traits": [], "interests": [], "style": []},
-  "memory_refs": ["mem_000123"]
-}
-```
+## 测试岗检查项
 
-## 与推理岗的职责边界
-
-本目录不提供正式 `start.sh` 或 Dockerfile。RAG 岗负责维护 `src/memory/`、官方适配函数和接口文档；自动化工程脚本岗负责依据赛方原始规范实现正式 `start.sh TEST_FILE RESULT_DIR`、批量推理流程和最终 Docker 镜像。
-
-正式镜像构建前，推理岗应确认 Python 版本、模型权重路径、离线依赖、入口执行权限和最终输出目录。RAG 岗配合检查生成的 `submission.jsonl` 是否满足官方 Schema。
-
-## 团队本周交付和后续扩展
-
-本周交付的是此前的基础 demo，现在已补充官方格式适配：
-
-1. `run_official_demo.py`：演示官方输入到官方提交输出的完整链路；
-2. `submission_check.py`：检查官方 Schema 字段、核心检索和 SQLite 接口；
-3. `evaluate_official.py`：在官方验证集上做结构和标签基线评测；
-4. `docs/memory_interface_v1.md`：提供 Prompt 岗和推理岗需要的参数、返回值、来源证据和调用示例。
-
-后续第一批交付为 SQLite + 评测 + 真实数据接口 + 完整 demo；第二批为 Multi-Agent
-架构、协议、记忆治理和可运行骨架；第三批为接入 EmoMate 真实对话流程。
-
-主要实现代码已经迁移到 `src/memory/`：
-
-- `core.py`：标准化官方 history、抽取带来源记忆并完成基础召回；
-- `profile.py`：生成 user_profile，并为每个标签提供原始轮次证据；
-- `interface.py`：统一返回 context、memory_refs、来源、画像证据和耗时；
-- `docs/memory_interface_v1.md`：团队接入所需的参数、返回值和示例。
-
-模块只使用 Python 标准库，不会覆盖或修改 EmoMate 现有文件。官方训练集和验证集保留在参赛资料压缩包中，通过命令行路径传入。
+1. 最终镜像同时包含 `emotion_classifier.py`、模型文件和 NumPy。
+2. 配置实际使用预期模式，且 `off` 可以恢复旧输出。
+3. 覆盖发生在 JSON 解析后，之后没有代码再次覆盖 `emotion_label`。
+4. 测试输入不会读取 groundtruth；分类器只使用目标用户发言。
+5. `start.sh TEST_FILE RESULT_DIR` 的两参数形式保持不变。
