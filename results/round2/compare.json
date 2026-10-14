@@ -1,0 +1,186 @@
+{
+  "samples": 103,
+  "no_classifier": {
+    "correct": 53,
+    "accuracy": 0.5145631067961165
+  },
+  "full_override": {
+    "correct": 54,
+    "accuracy": 0.5242718446601942
+  },
+  "override": {
+    "total": 71,
+    "wrong_to_correct": 26,
+    "correct_to_wrong": 25,
+    "net": 1,
+    "by_pair": {
+      "anxiety->neutral": {
+        "count": 6,
+        "net": 3
+      },
+      "relaxed->gratitude": {
+        "count": 5,
+        "net": -4
+      },
+      "anxiety->fear": {
+        "count": 5,
+        "net": 1
+      },
+      "sadness->anger": {
+        "count": 4,
+        "net": 1
+      },
+      "sadness->helplessness": {
+        "count": 4,
+        "net": 4
+      },
+      "anxiety->gratitude": {
+        "count": 4,
+        "net": -2
+      },
+      "relaxed->neutral": {
+        "count": 3,
+        "net": -2
+      },
+      "anxiety->shame": {
+        "count": 3,
+        "net": 0
+      },
+      "relaxed->anxiety": {
+        "count": 2,
+        "net": -2
+      },
+      "care->anxiety": {
+        "count": 2,
+        "net": 2
+      },
+      "sadness->neutral": {
+        "count": 2,
+        "net": 1
+      },
+      "loneliness->anger": {
+        "count": 2,
+        "net": -1
+      },
+      "anxiety->anger": {
+        "count": 2,
+        "net": 1
+      },
+      "care->gratitude": {
+        "count": 2,
+        "net": 2
+      },
+      "care->loneliness": {
+        "count": 2,
+        "net": -1
+      },
+      "sadness->shame": {
+        "count": 2,
+        "net": 0
+      },
+      "relaxed->sadness": {
+        "count": 2,
+        "net": -1
+      },
+      "anxiety->loneliness": {
+        "count": 2,
+        "net": 0
+      },
+      "mixed->anxiety": {
+        "count": 2,
+        "net": 2
+      },
+      "neutral->gratitude": {
+        "count": 1,
+        "net": 1
+      },
+      "loneliness->gratitude": {
+        "count": 1,
+        "net": -1
+      },
+      "neutral->fear": {
+        "count": 1,
+        "net": 0
+      },
+      "loneliness->neutral": {
+        "count": 1,
+        "net": 1
+      },
+      "relaxed->shame": {
+        "count": 1,
+        "net": -1
+      },
+      "anxiety->pride": {
+        "count": 1,
+        "net": -1
+      },
+      "neutral->sadness": {
+        "count": 1,
+        "net": 0
+      },
+      "neutral->anxiety": {
+        "count": 1,
+        "net": -1
+      },
+      "pride->fear": {
+        "count": 1,
+        "net": 0
+      },
+      "helplessness->neutral": {
+        "count": 1,
+        "net": -1
+      },
+      "mixed->anger": {
+        "count": 1,
+        "net": 0
+      },
+      "sadness->fear": {
+        "count": 1,
+        "net": 0
+      },
+      "sadness->anxiety": {
+        "count": 1,
+        "net": 0
+      },
+      "care->neutral": {
+        "count": 1,
+        "net": 1
+      },
+      "anxiety->sadness": {
+        "count": 1,
+        "net": -1
+      }
+    }
+  },
+  "selective_override": {
+    "rule": "仅保留净收益为正的类别转移 (dev-on-test, 仅供参考)",
+    "correct": 73,
+    "accuracy": 0.7087378640776699
+  },
+  "profile": {
+    "personality_traits": {
+      "nonempty_target_count": 62,
+      "exact_match": 4,
+      "exact_match_accuracy": 0.06451612903225806,
+      "predicted_total": 149,
+      "predicted_without_evidence": 141,
+      "false_positive_rate": 0.9463087248322147
+    },
+    "interests": {
+      "nonempty_target_count": 53,
+      "exact_match": 24,
+      "exact_match_accuracy": 0.4528301886792453,
+      "predicted_total": 50,
+      "predicted_without_evidence": 4,
+      "false_positive_rate": 0.08
+    },
+    "style": {
+      "nonempty_target_count": 80,
+      "exact_match": 2,
+      "exact_match_accuracy": 0.025,
+      "predicted_total": 161,
+      "predicted_without_evidence": 142,
+      "false_positive_rate": 0.8819875776397516
+    }
+  }
+}
