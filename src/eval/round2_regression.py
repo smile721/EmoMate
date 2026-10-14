@@ -107,28 +107,75 @@ def main() -> None:
         "accuracy": accuracy(selective) / n,
     }
 
-    # 画像：精确集合匹配 + 无证据误报
+    # 逐类 recall / precision / f1 + macro-F1（对每个情绪版本）
+    def per_class(labels: dict[str, str]) -> dict[str, Any]:
+        classes = sorted(EMOTIONS)
+        tp = Counter(); fp = Counter(); fn = Counter(); sup = Counter()
+        for i in ids:
+            t = gt[i].get("emotion_label"); p = labels[i]
+            sup[t] += 1
+            if t == p:
+                tp[t] += 1
+            else:
+                fp[p] += 1; fn[t] += 1
+        out = {}
+        f1s = []
+        for c in classes:
+            if sup[c] == 0 and (tp[c] + fp[c]) == 0:
+                continue
+            prec = tp[c] / (tp[c] + fp[c]) if (tp[c] + fp[c]) else None
+            rec = tp[c] / (tp[c] + fn[c]) if (tp[c] + fn[c]) else None
+            f1 = (2 * prec * rec / (prec + rec)) if (prec and rec and prec + rec) else None
+            out[c] = {"support": sup[c], "precision": prec, "recall": rec, "f1": f1}
+            if f1 is not None:
+                f1s.append(f1)
+        return {"per_class": out, "macro_f1": (statistics.fmean(f1s) if f1s else None)}
+
+    for name, labels in [("no_classifier", orig_labels), ("full_override", full_labels), ("selective_override", selective)]:
+        metrics[name].update(per_class(labels))
+
+    metrics["threshold_override"] = {
+        "status": "blocked",
+        "reason": "缺分类器逐样本置信度，无法计算置信阈值覆盖；需闫立霖补 classifier confidence",
+    }
+
+    # 画像：空目标误报率 / 非空目标召回 / 精确集合匹配 / 无证据
     profile: dict[str, Any] = {}
     for dim in PROFILE_DIMS:
-        ne_total = ne_correct = 0
-        fp = total_pred = 0
+        empty_total = empty_fp = 0
+        ne_total = ne_exact = 0
+        elem_recall = []
+        overall_exact = 0
+        fp_ev = total_pred = 0
         for i in ids:
             gpred = sub_by_id[i].get("user_profile", {}).get(dim) or []
             gtrue = gt[i].get("user_profile", {}).get(dim) or []
             ev = (ret_by_id.get(i, {}).get("profile_evidence") or {}).get(dim) or []
             ev_labels = {e["label"] for e in ev if isinstance(e, dict) and "label" in e}
+            overall_exact += int(set_equal(gpred, gtrue))
             if gtrue:
                 ne_total += 1
-                ne_correct += int(set_equal(gpred, gtrue))
+                ne_exact += int(set_equal(gpred, gtrue))
+                elem_recall.append(len(set(gpred) & set(gtrue)) / len(set(gtrue)))
+            else:
+                empty_total += 1
+                empty_fp += int(len(gpred) > 0)
             total_pred += len(gpred)
-            fp += sum(1 for x in gpred if x not in ev_labels)
+            fp_ev += sum(1 for x in gpred if x not in ev_labels)
         profile[dim] = {
+            "samples": n,
+            "overall_exact_match": overall_exact,
+            "overall_exact_accuracy": overall_exact / n,
+            "empty_target_count": empty_total,
+            "empty_target_false_positive": empty_fp,
+            "empty_target_false_positive_rate": (empty_fp / empty_total if empty_total else None),
             "nonempty_target_count": ne_total,
-            "exact_match": ne_correct,
-            "exact_match_accuracy": (ne_correct / ne_total if ne_total else None),
+            "nonempty_exact_match": ne_exact,
+            "nonempty_exact_accuracy": (ne_exact / ne_total if ne_total else None),
+            "nonempty_element_recall": (statistics.fmean(elem_recall) if elem_recall else None),
             "predicted_total": total_pred,
-            "predicted_without_evidence": fp,
-            "false_positive_rate": (fp / total_pred if total_pred else None),
+            "predicted_without_evidence": fp_ev,
+            "no_evidence_rate": (fp_ev / total_pred if total_pred else None),
         }
     metrics["profile"] = profile
 
