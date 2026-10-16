@@ -1,0 +1,36 @@
+{
+  "backend": "transformers",
+  "model_path": "./model",
+  "trust_remote_code": false,
+  "device_map": {
+    "": "cuda:0"
+  },
+  "torch_dtype": "auto",
+  "base_url": "http://127.0.0.1:8000/v1",
+  "api_model": "local-model",
+  "api_key": "",
+  "request_timeout_seconds": 600,
+  "api_options": {},
+  "generation": {
+    "max_new_tokens": 1200,
+    "do_sample": false,
+    "temperature": 1.0,
+    "top_p": 1.0
+  },
+  "performance_rounds": 100,
+  "hardware_label": "NVIDIA GeForce RTX 4090 single_visible_GPU",
+  "experiment_mode": "memory",
+  "emotion_classifier": "centroid",
+  "candidate_name": "round2_prompt_v4",
+  "prompt_file": "system_v4.txt",
+  "_prompt_delivery": {
+    "purpose": "推荐：画像证据与结构、具体回复、情绪边界一起修订；尚未经模型实测，不代表已证明最优。",
+    "status": "prepared_not_model_tested",
+    "expected_prompt_sha256": "68ec48995978850f739ac32bb5200060db9cd630eae9ebe84ffd4a148f87eb98",
+    "baseline_prompt_sha256": "0c3ef83993a5e272564dcea5c27d03af2a7df51aec7c7d4c3686bce44fad1a6d",
+    "baseline_input_sha256": "a5b7db8c2c281e4c47ff458fb77a536dfc466e3021c50c37649587ab6643161a",
+    "prompt_file_is_selection_declaration_not_verified_loader_feature": true,
+    "engineer_action": "Bind this prompt explicitly using actual runtime loader; compare report prompt_sha256 before accepting run. Preserve per-sample raw profile object validation.",
+    "comparison": "Keep memory/centroid/model/parser/generation fixed. Also compare pre-classifier model labels. Use fresh independent conversations to confirm after these 103 diagnosed samples."
+  }
+}
