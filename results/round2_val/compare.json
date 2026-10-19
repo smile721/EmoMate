@@ -1,0 +1,596 @@
+{
+  "samples_groundtruth": 2354,
+  "versions": {
+    "B": {
+      "rows": 2354,
+      "duplicates": 0,
+      "missing_ids": 0,
+      "extra_ids": 0,
+      "emotion": {
+        "accuracy": 0.5862361937128292,
+        "correct": 1380,
+        "samples": 2354,
+        "macro_f1_gold_present": 0.5055184500263781,
+        "macro_f1_all_16": 0.5055184500263781,
+        "gold_classes": 16,
+        "per_class": {
+          "anger": {
+            "support": 115,
+            "precision": 0.39814814814814814,
+            "recall": 0.3739130434782609,
+            "f1": 0.38565022421524664
+          },
+          "anxiety": {
+            "support": 751,
+            "precision": 0.6962552011095701,
+            "recall": 0.6684420772303595,
+            "f1": 0.6820652173913043
+          },
+          "care": {
+            "support": 11,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "disgust": {
+            "support": 21,
+            "precision": 0.8235294117647058,
+            "recall": 0.6666666666666666,
+            "f1": 0.7368421052631577
+          },
+          "fear": {
+            "support": 124,
+            "precision": 0.46405228758169936,
+            "recall": 0.5725806451612904,
+            "f1": 0.5126353790613718
+          },
+          "gratitude": {
+            "support": 118,
+            "precision": 0.7073170731707317,
+            "recall": 0.7372881355932204,
+            "f1": 0.7219917012448133
+          },
+          "helplessness": {
+            "support": 142,
+            "precision": 0.7368421052631579,
+            "recall": 0.49295774647887325,
+            "f1": 0.5907172995780591
+          },
+          "joy": {
+            "support": 20,
+            "precision": 0.6666666666666666,
+            "recall": 0.3,
+            "f1": 0.41379310344827586
+          },
+          "loneliness": {
+            "support": 115,
+            "precision": 0.7254901960784313,
+            "recall": 0.6434782608695652,
+            "f1": 0.6820276497695852
+          },
+          "mixed": {
+            "support": 177,
+            "precision": 0.2559055118110236,
+            "recall": 0.3672316384180791,
+            "f1": 0.3016241299303944
+          },
+          "neutral": {
+            "support": 53,
+            "precision": 0.25663716814159293,
+            "recall": 0.5471698113207547,
+            "f1": 0.34939759036144574
+          },
+          "pride": {
+            "support": 40,
+            "precision": 0.36585365853658536,
+            "recall": 0.375,
+            "f1": 0.3703703703703704
+          },
+          "relaxed": {
+            "support": 409,
+            "precision": 0.6938271604938272,
+            "recall": 0.687041564792176,
+            "f1": 0.6904176904176905
+          },
+          "sadness": {
+            "support": 131,
+            "precision": 0.5666666666666667,
+            "recall": 0.3893129770992366,
+            "f1": 0.4615384615384615
+          },
+          "shame": {
+            "support": 118,
+            "precision": 0.5714285714285714,
+            "recall": 0.576271186440678,
+            "f1": 0.5738396624472574
+          },
+          "surprise": {
+            "support": 9,
+            "precision": 1.0,
+            "recall": 0.4444444444444444,
+            "f1": 0.6153846153846153
+          }
+        }
+      },
+      "profile": {
+        "personality_traits": {
+          "overall_exact_match": 0.11129991503823279,
+          "nonempty_target_count": 898,
+          "nonempty_exact_match": 0.0757238307349666,
+          "empty_target_count": 1456,
+          "empty_target_false_positive_rate": 0.8667582417582418,
+          "nonempty_element_recall": 0.4036748329621381
+        },
+        "interests": {
+          "overall_exact_match": 0.5734919286321155,
+          "nonempty_target_count": 591,
+          "nonempty_exact_match": 0.5465313028764806,
+          "empty_target_count": 1763,
+          "empty_target_false_positive_rate": 0.41747022121384003,
+          "nonempty_element_recall": 0.6350817822899041
+        },
+        "style": {
+          "overall_exact_match": 0.11469838572642312,
+          "nonempty_target_count": 1136,
+          "nonempty_exact_match": 0.018485915492957746,
+          "empty_target_count": 1218,
+          "empty_target_false_positive_rate": 0.7955665024630542,
+          "nonempty_element_recall": 0.07599765258215962
+        }
+      },
+      "latency": {
+        "average_latency_ms": 1993.974406,
+        "p95_latency_ms": 2478.174911,
+        "complete": true,
+        "parse_failure_count": 0
+      }
+    },
+    "P": {
+      "rows": 2354,
+      "duplicates": 0,
+      "missing_ids": 0,
+      "extra_ids": 0,
+      "emotion": {
+        "accuracy": 0.5862361937128292,
+        "correct": 1380,
+        "samples": 2354,
+        "macro_f1_gold_present": 0.5055184500263781,
+        "macro_f1_all_16": 0.5055184500263781,
+        "gold_classes": 16,
+        "per_class": {
+          "anger": {
+            "support": 115,
+            "precision": 0.39814814814814814,
+            "recall": 0.3739130434782609,
+            "f1": 0.38565022421524664
+          },
+          "anxiety": {
+            "support": 751,
+            "precision": 0.6962552011095701,
+            "recall": 0.6684420772303595,
+            "f1": 0.6820652173913043
+          },
+          "care": {
+            "support": 11,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "disgust": {
+            "support": 21,
+            "precision": 0.8235294117647058,
+            "recall": 0.6666666666666666,
+            "f1": 0.7368421052631577
+          },
+          "fear": {
+            "support": 124,
+            "precision": 0.46405228758169936,
+            "recall": 0.5725806451612904,
+            "f1": 0.5126353790613718
+          },
+          "gratitude": {
+            "support": 118,
+            "precision": 0.7073170731707317,
+            "recall": 0.7372881355932204,
+            "f1": 0.7219917012448133
+          },
+          "helplessness": {
+            "support": 142,
+            "precision": 0.7368421052631579,
+            "recall": 0.49295774647887325,
+            "f1": 0.5907172995780591
+          },
+          "joy": {
+            "support": 20,
+            "precision": 0.6666666666666666,
+            "recall": 0.3,
+            "f1": 0.41379310344827586
+          },
+          "loneliness": {
+            "support": 115,
+            "precision": 0.7254901960784313,
+            "recall": 0.6434782608695652,
+            "f1": 0.6820276497695852
+          },
+          "mixed": {
+            "support": 177,
+            "precision": 0.2559055118110236,
+            "recall": 0.3672316384180791,
+            "f1": 0.3016241299303944
+          },
+          "neutral": {
+            "support": 53,
+            "precision": 0.25663716814159293,
+            "recall": 0.5471698113207547,
+            "f1": 0.34939759036144574
+          },
+          "pride": {
+            "support": 40,
+            "precision": 0.36585365853658536,
+            "recall": 0.375,
+            "f1": 0.3703703703703704
+          },
+          "relaxed": {
+            "support": 409,
+            "precision": 0.6938271604938272,
+            "recall": 0.687041564792176,
+            "f1": 0.6904176904176905
+          },
+          "sadness": {
+            "support": 131,
+            "precision": 0.5666666666666667,
+            "recall": 0.3893129770992366,
+            "f1": 0.4615384615384615
+          },
+          "shame": {
+            "support": 118,
+            "precision": 0.5714285714285714,
+            "recall": 0.576271186440678,
+            "f1": 0.5738396624472574
+          },
+          "surprise": {
+            "support": 9,
+            "precision": 1.0,
+            "recall": 0.4444444444444444,
+            "f1": 0.6153846153846153
+          }
+        }
+      },
+      "profile": {
+        "personality_traits": {
+          "overall_exact_match": 0.5751911639762107,
+          "nonempty_target_count": 898,
+          "nonempty_exact_match": 0.0077951002227171495,
+          "empty_target_count": 1456,
+          "empty_target_false_positive_rate": 0.07486263736263736,
+          "nonempty_element_recall": 0.01670378619153675
+        },
+        "interests": {
+          "overall_exact_match": 0.5734919286321155,
+          "nonempty_target_count": 591,
+          "nonempty_exact_match": 0.5465313028764806,
+          "empty_target_count": 1763,
+          "empty_target_false_positive_rate": 0.41747022121384003,
+          "nonempty_element_recall": 0.6350817822899041
+        },
+        "style": {
+          "overall_exact_match": 0.46644010195412067,
+          "nonempty_target_count": 1136,
+          "nonempty_exact_match": 0.020246478873239437,
+          "empty_target_count": 1218,
+          "empty_target_false_positive_rate": 0.1174055829228243,
+          "nonempty_element_recall": 0.02640845070422535
+        }
+      },
+      "latency": {
+        "average_latency_ms": 2137.473702,
+        "p95_latency_ms": 2672.887924,
+        "complete": true,
+        "parse_failure_count": 0
+      },
+      "migration_vs_B": {
+        "wrong_to_correct": 0,
+        "correct_to_wrong": 0,
+        "net": 0
+      }
+    },
+    "E": {
+      "rows": 2354,
+      "duplicates": 0,
+      "missing_ids": 0,
+      "extra_ids": 0,
+      "emotion": {
+        "accuracy": 0.5033984706881903,
+        "correct": 1185,
+        "samples": 2354,
+        "macro_f1_gold_present": 0.3574429685456459,
+        "macro_f1_all_16": 0.3574429685456459,
+        "gold_classes": 16,
+        "per_class": {
+          "anger": {
+            "support": 115,
+            "precision": 0.5294117647058824,
+            "recall": 0.5478260869565217,
+            "f1": 0.5384615384615384
+          },
+          "anxiety": {
+            "support": 751,
+            "precision": 0.6102941176470589,
+            "recall": 0.6631158455392809,
+            "f1": 0.635609444798979
+          },
+          "care": {
+            "support": 11,
+            "precision": 0.027777777777777776,
+            "recall": 0.09090909090909091,
+            "f1": 0.0425531914893617
+          },
+          "disgust": {
+            "support": 21,
+            "precision": 0.8333333333333334,
+            "recall": 0.23809523809523808,
+            "f1": 0.37037037037037035
+          },
+          "fear": {
+            "support": 124,
+            "precision": 0.5,
+            "recall": 0.47580645161290325,
+            "f1": 0.48760330578512395
+          },
+          "gratitude": {
+            "support": 118,
+            "precision": 0.9444444444444444,
+            "recall": 0.1440677966101695,
+            "f1": 0.25
+          },
+          "helplessness": {
+            "support": 142,
+            "precision": 0.7631578947368421,
+            "recall": 0.20422535211267606,
+            "f1": 0.3222222222222222
+          },
+          "joy": {
+            "support": 20,
+            "precision": 0.8888888888888888,
+            "recall": 0.4,
+            "f1": 0.5517241379310346
+          },
+          "loneliness": {
+            "support": 115,
+            "precision": 0.7029702970297029,
+            "recall": 0.6173913043478261,
+            "f1": 0.6574074074074074
+          },
+          "mixed": {
+            "support": 177,
+            "precision": 0.4186046511627907,
+            "recall": 0.2033898305084746,
+            "f1": 0.27376425855513314
+          },
+          "neutral": {
+            "support": 53,
+            "precision": 0.1174496644295302,
+            "recall": 0.660377358490566,
+            "f1": 0.1994301994301994
+          },
+          "pride": {
+            "support": 40,
+            "precision": 0.5,
+            "recall": 0.05,
+            "f1": 0.09090909090909091
+          },
+          "relaxed": {
+            "support": 409,
+            "precision": 0.5531062124248497,
+            "recall": 0.6748166259168704,
+            "f1": 0.6079295154185023
+          },
+          "sadness": {
+            "support": 131,
+            "precision": 0.3567567567567568,
+            "recall": 0.5038167938931297,
+            "f1": 0.4177215189873418
+          },
+          "shame": {
+            "support": 118,
+            "precision": 0.9047619047619048,
+            "recall": 0.16101694915254236,
+            "f1": 0.2733812949640288
+          },
+          "surprise": {
+            "support": 9,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "profile": {
+        "personality_traits": {
+          "overall_exact_match": 0.11129991503823279,
+          "nonempty_target_count": 898,
+          "nonempty_exact_match": 0.0757238307349666,
+          "empty_target_count": 1456,
+          "empty_target_false_positive_rate": 0.8667582417582418,
+          "nonempty_element_recall": 0.4036748329621381
+        },
+        "interests": {
+          "overall_exact_match": 0.5734919286321155,
+          "nonempty_target_count": 591,
+          "nonempty_exact_match": 0.5465313028764806,
+          "empty_target_count": 1763,
+          "empty_target_false_positive_rate": 0.41747022121384003,
+          "nonempty_element_recall": 0.6350817822899041
+        },
+        "style": {
+          "overall_exact_match": 0.11469838572642312,
+          "nonempty_target_count": 1136,
+          "nonempty_exact_match": 0.018485915492957746,
+          "empty_target_count": 1218,
+          "empty_target_false_positive_rate": 0.7955665024630542,
+          "nonempty_element_recall": 0.07599765258215962
+        }
+      },
+      "latency": {
+        "average_latency_ms": 2014.39859,
+        "p95_latency_ms": 2499.799474,
+        "complete": true,
+        "parse_failure_count": 0
+      },
+      "migration_vs_B": {
+        "wrong_to_correct": 270,
+        "correct_to_wrong": 465,
+        "net": -195
+      }
+    },
+    "PE": {
+      "rows": 2354,
+      "duplicates": 0,
+      "missing_ids": 0,
+      "extra_ids": 0,
+      "emotion": {
+        "accuracy": 0.5033984706881903,
+        "correct": 1185,
+        "samples": 2354,
+        "macro_f1_gold_present": 0.3574429685456459,
+        "macro_f1_all_16": 0.3574429685456459,
+        "gold_classes": 16,
+        "per_class": {
+          "anger": {
+            "support": 115,
+            "precision": 0.5294117647058824,
+            "recall": 0.5478260869565217,
+            "f1": 0.5384615384615384
+          },
+          "anxiety": {
+            "support": 751,
+            "precision": 0.6102941176470589,
+            "recall": 0.6631158455392809,
+            "f1": 0.635609444798979
+          },
+          "care": {
+            "support": 11,
+            "precision": 0.027777777777777776,
+            "recall": 0.09090909090909091,
+            "f1": 0.0425531914893617
+          },
+          "disgust": {
+            "support": 21,
+            "precision": 0.8333333333333334,
+            "recall": 0.23809523809523808,
+            "f1": 0.37037037037037035
+          },
+          "fear": {
+            "support": 124,
+            "precision": 0.5,
+            "recall": 0.47580645161290325,
+            "f1": 0.48760330578512395
+          },
+          "gratitude": {
+            "support": 118,
+            "precision": 0.9444444444444444,
+            "recall": 0.1440677966101695,
+            "f1": 0.25
+          },
+          "helplessness": {
+            "support": 142,
+            "precision": 0.7631578947368421,
+            "recall": 0.20422535211267606,
+            "f1": 0.3222222222222222
+          },
+          "joy": {
+            "support": 20,
+            "precision": 0.8888888888888888,
+            "recall": 0.4,
+            "f1": 0.5517241379310346
+          },
+          "loneliness": {
+            "support": 115,
+            "precision": 0.7029702970297029,
+            "recall": 0.6173913043478261,
+            "f1": 0.6574074074074074
+          },
+          "mixed": {
+            "support": 177,
+            "precision": 0.4186046511627907,
+            "recall": 0.2033898305084746,
+            "f1": 0.27376425855513314
+          },
+          "neutral": {
+            "support": 53,
+            "precision": 0.1174496644295302,
+            "recall": 0.660377358490566,
+            "f1": 0.1994301994301994
+          },
+          "pride": {
+            "support": 40,
+            "precision": 0.5,
+            "recall": 0.05,
+            "f1": 0.09090909090909091
+          },
+          "relaxed": {
+            "support": 409,
+            "precision": 0.5531062124248497,
+            "recall": 0.6748166259168704,
+            "f1": 0.6079295154185023
+          },
+          "sadness": {
+            "support": 131,
+            "precision": 0.3567567567567568,
+            "recall": 0.5038167938931297,
+            "f1": 0.4177215189873418
+          },
+          "shame": {
+            "support": 118,
+            "precision": 0.9047619047619048,
+            "recall": 0.16101694915254236,
+            "f1": 0.2733812949640288
+          },
+          "surprise": {
+            "support": 9,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "profile": {
+        "personality_traits": {
+          "overall_exact_match": 0.5751911639762107,
+          "nonempty_target_count": 898,
+          "nonempty_exact_match": 0.0077951002227171495,
+          "empty_target_count": 1456,
+          "empty_target_false_positive_rate": 0.07486263736263736,
+          "nonempty_element_recall": 0.01670378619153675
+        },
+        "interests": {
+          "overall_exact_match": 0.5734919286321155,
+          "nonempty_target_count": 591,
+          "nonempty_exact_match": 0.5465313028764806,
+          "empty_target_count": 1763,
+          "empty_target_false_positive_rate": 0.41747022121384003,
+          "nonempty_element_recall": 0.6350817822899041
+        },
+        "style": {
+          "overall_exact_match": 0.46644010195412067,
+          "nonempty_target_count": 1136,
+          "nonempty_exact_match": 0.020246478873239437,
+          "empty_target_count": 1218,
+          "empty_target_false_positive_rate": 0.1174055829228243,
+          "nonempty_element_recall": 0.02640845070422535
+        }
+      },
+      "latency": {
+        "average_latency_ms": 2043.869072,
+        "p95_latency_ms": 2554.038564,
+        "complete": true,
+        "parse_failure_count": 0
+      },
+      "migration_vs_B": {
+        "wrong_to_correct": 270,
+        "correct_to_wrong": 465,
+        "net": -195
+      }
+    }
+  }
+}
