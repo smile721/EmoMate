@@ -25,7 +25,10 @@ from eval_metrics import EMOTIONS, PROFILE_DIMS, read_jsonl, set_equal
 
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description="B/P/E/PE 四版 val_public 独立评测")
-    p.add_argument("package_dir", type=Path, help="评测包根目录")
+    p.add_argument("--package-dir", type=Path, default=None, help="旧版评测包根目录（B/P/E/PE 布局）")
+    p.add_argument("--groundtruth", type=Path, default=None, help="eval_groundtruth.jsonl（灵活模式必填）")
+    p.add_argument("--version", nargs=1, action="append", metavar="NAME:PATH", default=None,
+                   help="灵活模式：版本名:submission.jsonl 路径，可重复")
     p.add_argument("output_dir", type=Path, help="输出目录")
     return p.parse_args()
 
@@ -96,15 +99,27 @@ def profile_metrics(gt_rows: dict[str, dict], pred_rows: dict[str, dict]) -> dic
 
 def main() -> None:
     args = parse_args()
-    root = args.package_dir
-    gt_rows = {r["id"]: r["target"] for r in read_jsonl(root / "input/eval_groundtruth.jsonl")}
+    if args.version:
+        if not args.groundtruth:
+            raise SystemExit("灵活模式需要 --groundtruth")
+        gt_rows = {r["id"]: r["target"] for r in read_jsonl(args.groundtruth)}
+        version_paths = {}
+        for item in args.version:
+            name, _, path = item[0].partition(":")
+            version_paths[name] = Path(path)
+        perf_paths = {name: path.parent / "performance_report.json" for name, path in version_paths.items()}
+    else:
+        root = args.package_dir
+        gt_rows = {r["id"]: r["target"] for r in read_jsonl(root / "input/eval_groundtruth.jsonl")}
+        version_paths = {v: root / f"round2_val_public/{v}/submission.jsonl" for v in ["B", "P", "E", "PE"]}
+        perf_paths = {v: root / f"round2_val_public/{v}/performance_report.json" for v in version_paths}
     gt_emotion = {i: r.get("emotion_label", "") for i, r in gt_rows.items()}
-    versions = ["B", "P", "E", "PE"]
+    versions = list(version_paths)
 
     result: dict[str, Any] = {"samples_groundtruth": len(gt_rows), "versions": {}}
     preds_by_version: dict[str, dict[str, dict]] = {}
     for v in versions:
-        sub = read_jsonl(root / f"round2_val_public/{v}/submission.jsonl")
+        sub = read_jsonl(version_paths[v])
         ids = [r["id"] for r in sub]
         dup = len(ids) - len(set(ids))
         missing = set(gt_rows) - set(ids)
@@ -112,7 +127,7 @@ def main() -> None:
         pred_by_id = {r["id"]: r for r in sub}
         preds_by_version[v] = pred_by_id
         emo = {i: pred_by_id.get(i, {}).get("emotion_label", "") for i in gt_rows}
-        perf = json.loads((root / f"round2_val_public/{v}/performance_report.json").read_text(encoding="utf-8"))
+        perf = json.loads(perf_paths[v].read_text(encoding="utf-8")) if perf_paths[v].is_file() else {}
         result["versions"][v] = {
             "rows": len(ids),
             "duplicates": dup,
@@ -129,9 +144,10 @@ def main() -> None:
         }
 
     # 以 B 为基线的错例迁移
-    base = preds_by_version["B"]
+    base_name = "B" if "B" in preds_by_version else versions[0]
+    base = preds_by_version[base_name]
     for v in versions:
-        if v == "B":
+        if v == base_name:
             continue
         w2c = c2w = 0
         for i, t in gt_emotion.items():
